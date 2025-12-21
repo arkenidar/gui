@@ -1,5 +1,7 @@
 -- ensure lua can find src modules in current folder
-package.path = package.path .. ";./src/?.lua;./?.lua"
+package.path = package.path .. ";./src/?.lua;./?.lua;./curl-ffi/?.lua"
+
+local http = require("http_client") -- curl-ffi/http_client.lua
 
 local engine = require("engine")
 
