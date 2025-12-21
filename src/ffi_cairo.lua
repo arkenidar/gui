@@ -40,7 +40,16 @@ void cairo_show_text(cairo_t *cr, const char *utf8);
 void cairo_paint(cairo_t *cr);
 ]]
 
-local C = ffi.load("cairo")
+-- Try different library names for cross-platform compatibility
+-- First try "cairo", then "libcairo-2"
+-- Try loading cairo first (for Debian/Linux), and fall back to libcairo-2 if that fails (for MSYS2/Windows).
+local C
+local ok, result = pcall(function() return ffi.load("cairo") end)
+if ok then
+  C = result
+else
+  C = ffi.load("libcairo-2")
+end
 
 local M = {}
 M.C = C
