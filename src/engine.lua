@@ -164,6 +164,11 @@ function M.run(opts)
       local et = tonumber(event.type)
       if et == ffi_sdl.SDL_QUIT then
         running = false
+      elseif et == ffi_sdl.SDL_KEYDOWN then
+        local key = tonumber(event.key.sym)
+        if key == ffi_sdl.SDLK_ESCAPE then
+          running = false
+        end
       elseif et == ffi_sdl.SDL_MOUSEBUTTONDOWN then
         clicked = true
       end

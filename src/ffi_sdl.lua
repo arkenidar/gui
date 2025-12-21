@@ -17,8 +17,24 @@ typedef struct {
   /* we don't need the rest for now */
 } SDL_Surface;
 
+typedef struct {
+  Uint32 type;
+  Uint32 timestamp;
+  Uint32 windowID;
+  Uint32 state;
+  Uint8 repeat;
+  Uint8 padding2;
+  Uint8 padding3;
+  Uint8 padding4;
+  int scancode;
+  int sym;
+  Uint16 mod;
+  Uint32 unused;
+} SDL_KeyboardEvent;
+
 typedef union {
   Uint32 type;
+  SDL_KeyboardEvent key;
   Uint8 padding[56];
 } SDL_Event;
 
@@ -40,6 +56,7 @@ enum { SDL_WINDOWEVENT = 0x200 };
 enum { SDL_WINDOWEVENT_RESIZED = 0x0005 };
 enum { SDL_MOUSEBUTTONDOWN = 0x401 };
 enum { SDL_MOUSEBUTTONUP = 0x402 };
+enum { SDL_KEYDOWN = 0x300 };
 ]]
 
 local C = ffi.load("SDL2")
@@ -54,5 +71,7 @@ M.SDL_WINDOWEVENT = 0x200
 M.SDL_WINDOWEVENT_RESIZED = 0x0005
 M.SDL_MOUSEBUTTONDOWN = 0x401
 M.SDL_MOUSEBUTTONUP = 0x402
+M.SDL_KEYDOWN = 0x300
+M.SDLK_ESCAPE = 27
 
 return M
