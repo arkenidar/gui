@@ -2,6 +2,7 @@ local ffi = require("ffi")
 
 ffi.cdef[[
 typedef unsigned int Uint32;
+typedef unsigned short Uint16;
 typedef unsigned char Uint8;
 
 typedef struct SDL_Window SDL_Window;
@@ -21,15 +22,14 @@ typedef struct {
   Uint32 type;
   Uint32 timestamp;
   Uint32 windowID;
-  Uint32 state;
+  Uint8 state;
   Uint8 repeat;
   Uint8 padding2;
   Uint8 padding3;
-  Uint8 padding4;
   int scancode;
   int sym;
   Uint16 mod;
-  Uint32 unused;
+  Uint16 padding4;
 } SDL_KeyboardEvent;
 
 typedef union {

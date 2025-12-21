@@ -166,6 +166,7 @@ function M.run(opts)
         running = false
       elseif et == ffi_sdl.SDL_KEYDOWN then
         local key = tonumber(event.key.sym)
+        print("Key pressed:", key, "Expected ESCAPE:", ffi_sdl.SDLK_ESCAPE)
         if key == ffi_sdl.SDLK_ESCAPE then
           running = false
         end
