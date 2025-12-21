@@ -105,18 +105,31 @@ local function draw_button(cr, x, y, bw, bh, radius, label, state, shape)
   -- ensure path cleared
   cairo.cairo_new_path(cr)
 
-  -- draw centered label
+  -- draw centered label with newline support
   cairo.cairo_set_source_rgb(cr, 1, 1, 1)
   cairo.cairo_select_font_face(cr, "Sans", 0, 0)
   cairo.cairo_set_font_size(cr, 20)
-  local ext = ffi.new("cairo_text_extents_t")
-  cairo.cairo_text_extents(cr, label, ext)
-  local tw = tonumber(ext.width)
-  local th = tonumber(ext.height)
-  local tx = x + (bw - tw) / 2 - tonumber(ext.x_bearing)
-  local ty = y + (bh - th) / 2 - tonumber(ext.y_bearing)
-  cairo.cairo_move_to(cr, tx, ty + th)
-  cairo.cairo_show_text(cr, label)
+  
+  -- Split label by newlines
+  local lines = {}
+  for line in (label .. "\n"):gmatch("(.-)\n") do
+    table.insert(lines, line)
+  end
+  
+  local line_height = 24  -- font size + spacing
+  local total_height = #lines * line_height
+  local start_y = y + (bh - total_height) / 2
+  
+  for i, line in ipairs(lines) do
+    local ext = ffi.new("cairo_text_extents_t")
+    cairo.cairo_text_extents(cr, line, ext)
+    local tw = tonumber(ext.width)
+    local th = tonumber(ext.height)
+    local tx = x + (bw - tw) / 2 - tonumber(ext.x_bearing)
+    local ty = start_y + (i - 1) * line_height - tonumber(ext.y_bearing) + th
+    cairo.cairo_move_to(cr, tx, ty)
+    cairo.cairo_show_text(cr, line)
+  end
 end
 
 function M.run(opts)
