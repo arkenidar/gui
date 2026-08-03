@@ -1,13 +1,19 @@
 {
+    // Uses the lua-debug extension: https://marketplace.visualstudio.com/items?itemName=actboy168.lua-debug
     "configurations": [
         {
-            "type": "lua-local",
+            "type": "lua",
             "request": "launch",
             "name": "Debug",
-            "program": {
-                "lua": "luajit",
-                "file": "main.lua"
-            }
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/main.lua",
+            "luaexe": "luajit",
+            "env": {
+                "LD_LIBRARY_PATH": "${env:LD_LIBRARY_PATH}:"
+            },
+            "arg": [],
+            "stopOnEntry": false,
+            "console": "integratedTerminal"
         }
     ]
 }
